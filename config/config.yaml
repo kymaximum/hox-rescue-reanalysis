@@ -1,0 +1,55 @@
+# GSE288371 — HOXKO somitoids, single-HOX rescue (Zhu et al., Nature 2026)
+geo:
+  series: GSE288371
+  suppl_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288371/suppl/GSE288371_RAW.tar
+  metadata_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288371&targ=gsm&form=text&view=brief
+
+annotation:
+  # Ensembl release used for transcript -> gene mapping. Salmon index release is
+  # NOT recorded in the deposit (custom index path), so the mapping rate is a QC gate.
+  biomart_host: https://nov2025.archive.ensembl.org
+  dataset: hsapiens_gene_ensembl
+  min_tx_mapping_rate: 0.95   # fail if fewer transcripts map to a gene than this
+
+counts:
+  # tximport-equivalent. "lengthScaledTPM" is the default and the one to use when
+  # samples differ in fragment length (see qc.fragment_length_batches).
+  method: lengthScaledTPM      # lengthScaledTPM | scaledTPM | numreads
+
+qc:
+  min_pct_mapped: 65.0
+  # samples whose mean fragment length differs by more than this are flagged as
+  # separate library batches; effective lengths, and therefore length-scaled
+  # counts, are not comparable across them without modelling the batch.
+  fragment_length_batch_gap: 50.0
+
+design:
+  # Only within-line contrasts are valid in this deposit: the rescue somitoids were
+  # harvested at 144 h and the WT/HOXKO baselines at 120 h, so any baseline-vs-rescue
+  # comparison confounds genotype with timepoint AND with library batch.
+  contrasts:
+    - {name: HOXD4, subset_transgene: HOXD4, factor: treatment, test: DOX, ref: H2O}
+    - {name: HOXB6, subset_transgene: HOXB6, factor: treatment, test: DOX, ref: H2O}
+    - {name: HOXC9, subset_transgene: HOXC9, factor: treatment, test: DOX, ref: H2O}
+  # stage 06 adds the wild-type vs HOXKO contrast. It is the only comparison in
+  # the deposit with no doxycycline in it, which makes it a reference a drug
+  # artifact cannot contaminate.
+  baseline:
+    enabled: true
+    factor: genotype
+    test: HOXKO
+    ref: WT
+    block: frag_batch
+
+  alpha: 0.05
+  lfc_threshold: 0.58
+  min_count: 10
+  min_samples: 3
+
+transgene:
+  # In HOXKO every HOX cluster is deleted, so any read assigned to a HOX gene in a
+  # rescue line is transgene-derived. This is the per-sample induction readout.
+  # NOTE: induction was transient and harvest is 72-96 h later, so this measures
+  # RESIDUAL expression in the decay phase, not the dose that acted.
+  genes: [HOXD4, HOXB6, HOXC9]
+  uninduced_flag_tpm: 1.5   # DOX sample at or below this is flagged as non-induced
