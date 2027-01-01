@@ -1,4 +1,4 @@
-# HOX Rescue Reanalysis
+# HOX Rescue Reanalysis: Doing a Transcriptomic Analysis of Single-HOX Rescue in Human Somitoids!
 I’ve been interested by HOX genes ever since I sat in on a particularly interesting set of lectures about fruit flies during my freshman year, and I’ve been thinking about what might happen after deletion and subsequent rescue. Recently, I stumbled across a 2026 *Nature* paper on human somite development that got me wondering: when you delete **all** of a cell’s HOX genes and then put a single one back, does it matter *which* one you put back?
 
 I started from the authors’ publicly deposited sequencing data and worked forward. Everything here runs from public files, so there’s no lab access needed! I’ve tried my best to put together a small, reproducible pipeline that re-examines that question, with some help from Claude Code in developing the algorithms.
