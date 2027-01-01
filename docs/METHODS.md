@@ -45,41 +45,12 @@ harvested at 144 h and the WT/HOXKO baselines at 120 h, in a different library
 batch, so any baseline-vs-rescue contrast confounds genotype, timepoint and
 batch simultaneously. That contrast is absent from `config.yaml` by design.
 
-**1. A doxycycline sample with no detectable transgene.** `GSM8766480` (HOXD4,
-DOX) carries 0.07 TPM of *HOXD4*, indistinguishable from its own water controls
-(0.00–0.28). *Cause: decay, not failed induction.* Its global profile correlates
-most strongly with `GSM8766479`, the other induced replicate (Spearman 0.990),
-and it clusters on the induced side. Doxycycline was given from 24–48 h and the
-somitoids were harvested at 144 h, 96 h later. **Resolution: flag, do not drop.**
-Residual expression at harvest is not a usable proxy for whether induction
-occurred. Removing it changes HOXD4 from 367 to 279 significant genes and moves
-its correlation with HOXB6 only from 0.426 to 0.460.
+1. The HOXD4-treated sample with low expression at harvest was retained. At harvest, GSM8766480 had 0.07 TPM of HOXD4, within the range of its water controls (0.00–0.28 TPM). Doxycycline was given from 24 to 48 h, and the somitoids were harvested at 144 h. Expression measured 96 h after treatment ended therefore tells us little about whether induction occurred. The sample clustered with the induced replicates, and its expression profile correlated most strongly with that of another induced replicate, GSM8766479 (Spearman ρ = 0.990). I flagged the sample and retained it. Excluding it reduced the number of significant genes in the HOXD4 contrast from 367 to 279, but the fold-change correlation with HOXB6 shifted only slightly, from 0.426 to 0.460.
 
-**2. The highest-expressing sample has the lowest somite marker.** `GSM8766491`
-(HOXC9, DOX) carries 122 TPM of *HOXC9* against 8.1 and 8.3 in its siblings, and
-the lowest *PAX3* of the line. *Cause: dose-dependent biology, not a technical
-defect.* Its mapping rate (86.7%), library size (33.7 M) and fragment length
-(377 bp) are unremarkable. *SOX2* tracks the transgene across the line — 17–22
-in water, 481 / 2586 / 607 under doxycycline — so the sample with the most
-*HOXC9* has the most *SOX2* and the least *PAX3*. **Resolution: report as a
-finding.** High HOXC9 appears to push cells toward a SOX2-positive state at the
-expense of somite identity, which is an overexpression effect worth stating
-rather than a sample to discard.
+2. The sample with the highest HOXC9 expression also had the highest SOX2 and lowest PAX3. GSM8766491 expressed HOXC9 at 122 TPM, compared with 8.1 and 8.3 TPM in the other two treated replicates. Its mapping rate (86.7%), library size (33.7 million), and fragment length (377 bp) were all typical. Across the line, SOX2 expression rose from 17–22 TPM in the water controls to 481, 2,586, and 607 TPM under doxycycline, peaking in GSM8766491. I retained the sample because its quality metrics gave no reason to exclude it. The marker pattern is consistent with a shift toward a SOX2-positive state and weaker somite identity at high HOXC9 expression.
 
-**3. *RDH10* is never rescued.** Flat in all three lines (+0.60, −0.01, −0.13;
-none significant) even though the source paper reports it downregulated in HOXKO
-alongside *ALDH1A2*. *Cause: real.* It is not a low-count artifact — mean 1,229–1,893
-estimated counts per group, 17–27 TPM, comparable to *ALDH1A2*'s 1,851–7,326.
-**Resolution: report as a negative result.** If HOX re-expression restores
-retinoid synthesis here, it does so through *ALDH1A2*, not *RDH10*.
+3. None of the three rescues significantly changed RDH10 expression. The source paper reported that RDH10 and ALDH1A2 were both downregulated in the HOX knockout. Only ALDH1A2 rose significantly across all three rescues. The RDH10 log₂ fold changes were +0.60, −0.01, and −0.13, despite readily detectable expression (17–27 TPM, with group means of 1,229–1,893 estimated counts). Of these two retinoid synthesis genes, only ALDH1A2 showed evidence of transcriptional rescue.
 
-**4. Retinoid binding splits by gene.** *CRABP1* and *CRABP2* rise sharply in the
-HOXB6 and HOXC9 rescues (+3.63 and +2.86; +5.93 and +2.22) and not at all in
-HOXD4 (+0.48 and +0.24, neither significant). This is a gene-specific difference
-inside the very pathway the source paper treats as the shared HOX function.
+4. Retinoid-binding genes responded differently across rescue lines. CRABP1 and CRABP2 rose sharply with HOXB6 (log₂ fold changes of +3.63 and +2.86, respectively) and HOXC9 (+5.93 and +2.22). Both changes were smaller with HOXD4 (+0.48 and +0.24), and neither was significant. The three lines thus differed in the strength of their response even within the retinoid pathway that the source paper identified as a shared HOX function.
 
-Across 15,901 genes tested in all three contrasts, 22 are significant in every
-one: *ALDH1A2*, *TUBB3*, *DUSP6*, *DRAXIN*, *EDN3*, *TNMD* and *RPRM* up, and
-fifteen matrix and mesenchyme genes down (*DCN*, *COL14A1*, *HAPLN1*, *LAMC3*,
-*PDGFRB*, *PRRX2*, *C7* and others). Pairwise log2 fold-change correlation is
-0.70 for HOXB6–HOXC9, 0.43 for HOXD4–HOXB6 and 0.26 for HOXD4–HOXC9.
+Of the 15,901 genes tested in all three contrasts, 22 changed significantly in the same direction across all three. Seven increased (ALDH1A2, TUBB3, DUSP6, DRAXIN, EDN3, TNMD, and RPRM), and 15 matrix and mesenchyme genes decreased, including DCN, COL14A1, HAPLN1, LAMC3, PDGFRB, PRRX2, and C7. Across the full set of genes, log₂ fold changes correlated most strongly between HOXB6 and HOXC9 (0.70), followed by HOXD4–HOXB6 (0.43) and HOXD4–HOXC9 (0.26).
